@@ -1,5 +1,5 @@
 # GatchaFood
-
+[![GatchaFood](https://img.youtube.com/vi/jhpFJexb8j4/0.jpg)](https://www.youtube.com/watch?v=jhpFJexb8j4)  
 GatchaFood adalah aplikasi Android yang memberikan rekomendasi restoran dengan antarmuka yang sederhana dan interaktif. Aplikasi ini dibangun dengan Jetpack Compose dan menggunakan model generatif Gemini Pro untuk menghasilkan rekomendasi berdasarkan permintaan pengguna.
 
 ## Fitur Utama
