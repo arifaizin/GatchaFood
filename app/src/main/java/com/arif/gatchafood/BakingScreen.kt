@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
@@ -39,6 +38,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.net.Uri
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -116,7 +116,6 @@ fun BakingScreen(
             } else if (uiState is UiState.Success) {
                 textColor = MaterialTheme.colorScheme.onSurface
 //                result = (uiState as UiState.Success).outputText
-                val scrollState = rememberScrollState()
                 val restaurants = (uiState as UiState.Success).outputText
                 var restaurantName by rememberSaveable { mutableStateOf("") }
                 val coroutineScope = rememberCoroutineScope()
@@ -232,7 +231,7 @@ fun RestaurantListItem(restaurant: RestaurantResponseItem, place: String) {
                     }
                     val uriHandler = LocalUriHandler.current
                     Button(onClick = {
-                        uriHandler.openUri("https://www.google.com/maps/search/${restaurant.judul} $place")
+                        uriHandler.openUri("https://www.google.com/maps/search/${Uri.encode(restaurant.judul.toString())} ${Uri.encode(place)}")
                     }, modifier = Modifier.fillMaxWidth()) {
                         Text(text = "Meluncur ke lokasi")
                     }

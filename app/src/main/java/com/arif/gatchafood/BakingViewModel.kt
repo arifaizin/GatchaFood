@@ -46,10 +46,14 @@ class BakingViewModel : ViewModel() {
 
     fun filter(name: String) {
         _filter.value = name
-        _filteruiState.value =
-            UiState.Success((_uiState.value as UiState.Success).outputText.filter {
-                it.judul == name
-            })
+        val currentState = _uiState.value
+        if (currentState is UiState.Success) {
+            _filteruiState.value = UiState.Success(
+                currentState.outputText.filter {
+                    it.judul?.contains(name, ignoreCase = true) == true
+                }
+            )
+        }
     }
 
     fun sendPrompt(
@@ -73,8 +77,12 @@ judul, alamat, jumlah ulasan, rating, range harga, dan ringkasan. Please provide
                     val gson = Gson()
                     val restaurantListType =
                         object : TypeToken<List<RestaurantResponseItem>>() {}.type
+                    val cleanJson = outputContent
+                        .replace(Regex("```json\\s*", RegexOption.IGNORE_CASE), "")
+                        .replace(Regex("```\\s*"), "")
+                        .trim()
                     val restaurants: List<RestaurantResponseItem> =
-                        gson.fromJson(outputContent, restaurantListType)
+                        gson.fromJson(cleanJson, restaurantListType)
 
                     _uiState.value = UiState.Success(restaurants)
                 }
